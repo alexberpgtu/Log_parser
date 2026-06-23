@@ -1,5 +1,22 @@
 import os, time
+import configparser
+from datetime import datetime
 
+config = configparser.ConfigParser()  # создаём объекта парсера
+config.read('settings.ini')
+
+year = config.get("Settings", "year")
+month = config.get("Settings", "month")
+day = config.get("Settings", "day")
+hours = config.get("Settings", "hours")
+minutes = config.get("Settings", "minutes")
+
+dt_string = f'{year}-{month}-{day} {hours}:{minutes}:00'
+print(dt_string)
+now2 = datetime.strptime(dt_string, "%Y-%m-%d %H:%M:%S")
+print(now2, type(now2))
+timestamp = now2.timestamp()
+print(timestamp)
 class Main:
 
     Image = 0
@@ -44,16 +61,24 @@ class Main:
                 #print(string, type(string))
                 k = 0
                 while True:
-                    onestring_ = string[string.find('[') + 2:]
+                    onestring_ = string[string.find('[') + 1:]
                     onestring = onestring_[:onestring_.find('[')]
-                    #print(onestring, '  < -- ')                                       # вывод строки с результатами самотестирования
+                    print(onestring, '  < -- ')                                       # вывод строки с результатами самотестирования
                     #Main.self_count(self, onestring)
                     therest = string[string.find('AdcLebBl') + 10:]
                     #print()
                     string = therest
                     #print(string)
-                    k += 1
-                    Main.self_count(self, onestring)
+
+                    # Условие подсчета аварий в функции self_count только в случае, если timestamp >= заданному в settigs
+
+                    current_timestamp = float(onestring[:onestring.find(']')])
+                    #print(current_timestamp)
+                    if current_timestamp >= timestamp:
+
+                        Main.self_count(self, onestring)
+                        k += 1
+
                     if 'Image:' not in string:
                         #print(string)
                         break
