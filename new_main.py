@@ -63,7 +63,7 @@ class Main:
                 while True:
                     onestring_ = string[string.find('[') + 1:]
                     onestring = onestring_[:onestring_.find('[')]
-                    print(onestring, '  < -- ')                                       # вывод строки с результатами самотестирования
+                    #print(onestring, '  < -- ')                                       # вывод строки с результатами самотестирования
                     #Main.self_count(self, onestring)
                     therest = string[string.find('AdcLebBl') + 10:]
                     #print()
